@@ -1,13 +1,13 @@
 [
   {
-    "id": "cardle",
-    "name": "Cardle",
+    "id": "cartegories",
+    "name": "Cartegories",
     "category": [
       "cars"
     ],
     "duration": "Quick games",
     "daily_essential": true,
-    "description": "Daily car guessing game from photo and clues.",
+    "description": "Match the cars to their Make, Model, Year and Country.",
     "url": "https://cartegories.netlify.app/",
     "mechanic": "zero-in guessing"
   },
@@ -36,6 +36,18 @@
     "url": "https://dailyorbs.com/",
     "mechanic": "quiz"
   },
+    {
+    "id": "guess-dash",
+    "name": "Guess Dash",
+    "category": [
+      "general knowledge"
+    ],
+    "duration": "Medium",
+    "daily_essential": true,
+    "description": "Daily quizzes on a variety of themes and mechanics, including guess statistics on a pie chart or trend line.",
+    "url": "https://guessdash.com/u/7cdj59ffn3",
+    "mechanic": "quiz"
+  },
   {
   "id": "niddle",
   "name": "Niddle Games",
@@ -61,25 +73,13 @@
   "mechanic": "quiz"
   },
   {
-    "id": "travle",
-    "name": "travle",
-    "category": [
-      "geography"
-    ],
-    "duration": "Medium",
-    "daily_essential": false,
-    "description": "Find the fewest border crossings between two countries.",
-    "url": "https://capitalle.app/travle",
-    "mechanic": "map navigation"
-  },
-  {
     "id": "globehoppr",
     "name": "GlobeHoppr",
     "category": [
       "geography"
     ],
     "duration": "Medium",
-    "daily_essential": false,
+    "daily_essential": true,
     "description": "Find the fewest short hops between two cities.",
     "url": "https://globehoppr.com/",
     "mechanic": "map navigation"
@@ -91,22 +91,22 @@
       "geography"
     ],
     "duration": "Quick games",
-    "daily_essential": true,
-    "description": "Guess the country flag based on a pie chart of its colours.",
+    "daily_essential": false,
+    "description": "Guess the country flag based on a pie chart of its colours. Also includes a daily 'draw the flag' challenge.",
     "url": "https://flagpie.net/",
     "mechanic": "quiz"
   },
-  {
-    "id": "flagle",
-    "name": "Flagle",
+    {
+    "id": "flag-builder",
+    "name": "Flag Builder",
     "category": [
       "geography"
     ],
-    "duration": "Quick games",
-    "daily_essential": true,
-    "description": "Guess the country flag - each guess reveals overlapping details.",
-    "url": "https://flagle-game.com/daily",
-    "mechanic": "zero-in guessing"
+    "duration": "Deeper thinking",
+    "daily_essential": false,
+    "description": "Recreate the flag of the day using basic shapes and colours.",
+    "url": "https://stopherjones.github.io/flag-builder/",
+    "mechanic": "quiz"
   },
   {
     "id": "timdle",
@@ -116,7 +116,7 @@
     ],
     "duration": "Quick games",
     "daily_essential": true,
-    "description": "Place historical events on a timeline.",
+    "description": "Place historical events, songs, and maths equations on their respective timelines.",
     "url": "https://www.timdle.com/",
     "mechanic": "quiz"
   },
@@ -151,7 +151,7 @@
       "maths"
     ],
     "duration": "Quick games",
-    "daily_essential": true,
+    "daily_essential": false,
     "description": "Classic countdown letters, numbers and conundrum games.",
     "url": "https://countdown.ftwinston.com/",
     "mechanic": "puzzle solving"
@@ -163,7 +163,7 @@
       "deduction"
     ],
     "duration": "Deeper thinking",
-    "daily_essential": true,
+    "daily_essential": false,
     "description": "Find the hidden poker cards.",
     "url": "https://poklegame.com/",
     "mechanic": "puzzle solving"
@@ -175,7 +175,7 @@
       "music"
     ],
     "duration": "Quick games",
-    "daily_essential": true,
+    "daily_essential": false,
     "description": "Guess the song from increasing audio snippets.",
     "url": "https://www.heardle.info/daily",
     "mechanic": "listen to a song"
