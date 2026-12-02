@@ -106,11 +106,5 @@
     "name": "Lexis Rex",
     "description": "Various classic games to help improve your French.",
     "url": "https://www.lexisrex.com/French"
-  },
-  {
-    "id": "lineup",
-    "name": "Lineup",
-    "description": "Recreate a character from a daily lineup",
-    "url": "https://stopherjones.github.io/lineup/"
   }
 ]

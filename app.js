@@ -35,19 +35,9 @@
 
   // ── Setup Event Binding ────────────────────────────────────────────────────
   function initEventListeners() {
-    const grid = document.getElementById('games-grid');
-    if (grid) {
-      grid.addEventListener('click', event => {
-        if (!(event.target instanceof Element)) return;
-        const link = event.target.closest('.game-title-link');
-        if (!link || !grid.contains(link)) return;
-
-        const gameId = link.getAttribute('data-game-id');
-        if (gameId) {
-          window.AppEngine.trackClick(gameId);
-          window.setTimeout(renderGrid, 0);
-        }
-      });
+    const resetDoneBtn = document.getElementById('reset-done-btn');
+    if (resetDoneBtn) {
+      resetDoneBtn.addEventListener('click', resetCompletedStatuses);
     }
   }
 
@@ -78,7 +68,7 @@
                  id="card-${game.id}">
           <div class="card-header">
             <div>
-              <h3><a href="${escAttr(game.url)}" target="_blank" rel="noopener noreferrer" class="game-title-link" data-game-id="${escAttr(game.id)}">${escHtml(game.name)}</a></h3>
+              <h3><a href="${escAttr(game.url)}" target="_blank" rel="noopener noreferrer" class="game-title-link">${escHtml(game.name)}</a></h3>
             </div>
           </div>
           <p class="card-desc">${escHtml(game.description)}</p>
@@ -115,21 +105,32 @@
     }
   }
 
+  function resetCompletedStatuses() {
+    for (let i = localStorage.length - 1; i >= 0; i--) {
+      const key = localStorage.key(i);
+      if (key && key.startsWith('completed_')) {
+        localStorage.removeItem(key);
+      }
+    }
+
+    renderGrid();
+  }
+
   // ── Global Namespace Bridging ─────────────────────────────────────────────
   window.AppEngine = {
     toggleComplete: function(id) {
       const completedKey = `completed_${id}`;
+      const clicksKey = `clicks_${id}`;
       const currentState = localStorage.getItem(completedKey) === 'true';
       localStorage.setItem(completedKey, !currentState);
 
+      if (!currentState) {
+        const currentClicks = parseInt(localStorage.getItem(clicksKey), 10) || 0;
+        localStorage.setItem(clicksKey, currentClicks + 1);
+        localStorage.setItem(`lastPlayed_${id}`, new Date().toISOString());
+      }
+
       renderGrid();
-    },
-    trackClick: function(id) {
-      const key = `clicks_${id}`;
-      let currentClicks = parseInt(localStorage.getItem(key)) || 0;
-      currentClicks++;
-      localStorage.setItem(key, currentClicks);
-      localStorage.setItem(`lastPlayed_${id}`, new Date().toISOString());
     }
   };
 
