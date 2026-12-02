@@ -1,29 +1,11 @@
 (function () {
   // ── Application State ──────────────────────────────────────────────────────
   let gamesData = []; // Populated asynchronously via fetch
-  let currentSearch = '';
-  let currentCategory = 'all';
-  let currentMechanic = 'all';
-  let currentDuration = 'all';
-  let currentSortOption = 'plays-desc'; // Default sort set to play count (high to low)
 
   // ── Core Engine Init ───────────────────────────────────────────────────────
   document.addEventListener('DOMContentLoaded', () => {
     loadGamesDataset();
-    setupFilterCollapse();
   });
-
-  function setupFilterCollapse() {
-    const details = document.querySelector('.filter-collapse');
-    if (!details) return;
-
-    const updateState = () => {
-      details.open = window.innerWidth > 900;
-    };
-
-    updateState();
-    window.addEventListener('resize', updateState);
-  }
 
   // ── Asynchronous Data Loading ──────────────────────────────────────────────
   async function loadGamesDataset() {
@@ -35,18 +17,7 @@
       }
       gamesData = await response.json();
       
-      // Initialise control filters and presentation layer once data arrives
-      populateCategories();
-      populateMechanics();
-      populateDurations();
       initEventListeners();
-
-      // Synchronise the HTML sort dropdown with the default state
-      const sortSelect = document.getElementById('sort-filter');
-      if (sortSelect) {
-        sortSelect.value = currentSortOption;
-      }
-
       renderGrid();
     } catch (error) {
       console.error('Failed to load games data:', error);
@@ -62,128 +33,41 @@
     }
   }
 
-  // ── Populate Categories Dynamic Dropdown ──────────────────────────────────
-  function populateCategories() {
-    const select = document.getElementById('category-filter');
-    if (!select) return;
-
-    // Extract unique sorted categories from arrays or strings
-    const categories = [...new Set(gamesData.flatMap(g => Array.isArray(g.category) ? g.category : [g.category]))].filter(Boolean).sort();
-    
-    categories.forEach(cat => {
-      const opt = document.createElement('option');
-      opt.value = cat;
-      opt.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
-      select.appendChild(opt);
-    });
-  }
-
-  function populateMechanics() {
-    const select = document.getElementById('mechanic-filter');
-    if (!select) return;
-
-    const mechanics = [...new Set(gamesData.map(g => g.mechanic))].sort();
-
-    mechanics.forEach(mech => {
-      const opt = document.createElement('option');
-      opt.value = mech;
-      opt.textContent = mech.charAt(0).toUpperCase() + mech.slice(1);
-      select.appendChild(opt);
-    });
-  }
-
-  function populateDurations() {
-    const select = document.getElementById('duration-filter');
-    if (!select) return;
-
-    const durations = [...new Set(gamesData.map(g => g.duration))].sort();
-
-    durations.forEach(duration => {
-      const opt = document.createElement('option');
-      opt.value = duration;
-      opt.textContent = duration;
-      select.appendChild(opt);
-    });
-  }
-
-  // ── Setup Controls Event Binding ──────────────────────────────────────────
+  // ── Setup Event Binding ────────────────────────────────────────────────────
   function initEventListeners() {
-    bindInput('sort-filter', (v) => currentSortOption = v, 'change');
-    bindInput('game-search', (v) => currentSearch = v.trim().toLowerCase(), 'input');
-    bindInput('category-filter', (v) => currentCategory = v, 'change');
-    bindInput('mechanic-filter', (v) => currentMechanic = v, 'change');
-    bindInput('duration-filter', (v) => currentDuration = v, 'change');
+    const grid = document.getElementById('games-grid');
+    if (grid) {
+      grid.addEventListener('click', event => {
+        if (!(event.target instanceof Element)) return;
+        const link = event.target.closest('.game-title-link');
+        if (!link || !grid.contains(link)) return;
 
-    const resetDoneBtn = document.getElementById('reset-done-btn');
-    if (resetDoneBtn) {
-      resetDoneBtn.addEventListener('click', resetCompletedStatuses);
+        const gameId = link.getAttribute('data-game-id');
+        if (gameId) {
+          window.AppEngine.trackClick(gameId);
+          window.setTimeout(renderGrid, 0);
+        }
+      });
     }
   }
 
-  function bindInput(id, updateFn, eventType) {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener(eventType, () => { updateFn(el.value); renderGrid(); });
-  }
-
-  function bindCheckbox(id, updateFn) {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('change', () => { updateFn(el.checked); renderGrid(); });
-  }
-
-  // ── Filtering Logic & Rendering ──────────────────────────────────────────
+  // ── Rendering ────────────────────────────────────────────────────────────
   function renderGrid() {
     const grid = document.getElementById('games-grid');
     if (!grid) return;
 
-    const filteredGames = gamesData.filter(game => {
-      const matchesSearch = game.name.toLowerCase().includes(currentSearch) || 
-                            game.description.toLowerCase().includes(currentSearch);
-      const matchesCategory = currentCategory === 'all' || (Array.isArray(game.category) ? game.category.includes(currentCategory) : game.category === currentCategory);
-      const matchesMechanic = currentMechanic === 'all' || game.mechanic === currentMechanic;
-      const matchesDuration = currentDuration === 'all' || game.duration === currentDuration;
-
-      return matchesSearch && matchesCategory && matchesMechanic && matchesDuration;
-    }).sort((a, b) => {
+    const sortedGames = [...gamesData].sort((a, b) => {
       const aPlays = parseInt(localStorage.getItem(`clicks_${a.id}`), 10) || 0;
       const bPlays = parseInt(localStorage.getItem(`clicks_${b.id}`), 10) || 0;
-      const aLast = localStorage.getItem(`lastPlayed_${a.id}`);
-      const bLast = localStorage.getItem(`lastPlayed_${b.id}`);
-      const aTime = aLast ? Date.parse(aLast) : 0;
-      const bTime = bLast ? Date.parse(bLast) : 0;
-
-      if (currentSortOption === 'json-order' || currentSortOption === 'auto' || !currentSortOption) {
-        return 0;
-      }
-
-      switch (currentSortOption) {
-        case 'plays-asc':
-          if (aPlays !== bPlays) return aPlays - bPlays;
-          return a.name.localeCompare(b.name);
-        case 'name-asc':
-          if (a.name !== b.name) return a.name.localeCompare(b.name);
-          return bPlays - aPlays;
-        case 'name-desc':
-          if (a.name !== b.name) return b.name.localeCompare(a.name);
-          return bPlays - aPlays;
-        case 'lastplayed-asc':
-          if (aTime !== bTime) return aTime - bTime;
-          return a.name.localeCompare(b.name);
-        case 'lastplayed-desc':
-          if (aTime !== bTime) return bTime - aTime;
-          return a.name.localeCompare(b.name);
-        case 'plays-desc':
-        default:
-          if (aPlays !== bPlays) return bPlays - aPlays;
-          return a.name.localeCompare(b.name);
-      }
+      return bPlays - aPlays || a.name.localeCompare(b.name);
     });
 
-    if (filteredGames.length === 0) {
-      grid.innerHTML = `<div class="empty"><p>No games match your active layout criteria filters.</p></div>`;
+    if (sortedGames.length === 0) {
+      grid.innerHTML = `<div class="empty"><p>No games are available.</p></div>`;
       return;
     }
 
-    grid.innerHTML = filteredGames.map(game => {
+    grid.innerHTML = sortedGames.map(game => {
       const isCompleted = localStorage.getItem(`completed_${game.id}`) === 'true';
       const clickCount = localStorage.getItem(`clicks_${game.id}`) || 0;
       const lastPlayedValue = localStorage.getItem(`lastPlayed_${game.id}`);
@@ -191,19 +75,10 @@
       
       return `
         <article class="game-card ${isCompleted ? 'state-completed' : ''}" 
-                 id="card-${game.id}"
-                 data-category="${escAttr(Array.isArray(game.category) ? game.category.join(' ') : game.category)}" 
-                 data-duration="${escAttr(game.duration)}" 
-                 data-essential="${game.daily_essential}">
+                 id="card-${game.id}">
           <div class="card-header">
             <div>
-              <h3><a href="${escAttr(game.url)}" target="_blank" class="game-title-link">${escHtml(game.name)}</a> ${game.daily_essential ? '<span class="essential-star" title="Daily Essential">⭐</span>' : ''}</h3>
-              <span class="meta-duration" style="font-size:0.78rem; color:var(--muted); display:block; margin-top:2px;">${escHtml(game.duration)}</span>
-            </div>
-            <div class="badge-list">
-              ${Array.isArray(game.category)
-                ? game.category.map(cat => `<span class="badge tag-${escAttr(normalizeTagClass(cat))}">${escHtml(cat)}</span>`).join(' ')
-                : `<span class="badge tag-${escAttr(normalizeTagClass(game.category))}">${escHtml(game.category)}</span>`}
+              <h3><a href="${escAttr(game.url)}" target="_blank" rel="noopener noreferrer" class="game-title-link" data-game-id="${escAttr(game.id)}">${escHtml(game.name)}</a></h3>
             </div>
           </div>
           <p class="card-desc">${escHtml(game.description)}</p>
@@ -240,31 +115,12 @@
     }
   }
 
-  function resetCompletedStatuses() {
-    for (let i = localStorage.length - 1; i >= 0; i--) {
-      const key = localStorage.key(i);
-      if (key && key.startsWith('completed_')) {
-        localStorage.removeItem(key);
-      }
-    }
-
-    renderGrid();
-  }
-
   // ── Global Namespace Bridging ─────────────────────────────────────────────
   window.AppEngine = {
     toggleComplete: function(id) {
       const completedKey = `completed_${id}`;
-      const clicksKey = `clicks_${id}`;
       const currentState = localStorage.getItem(completedKey) === 'true';
       localStorage.setItem(completedKey, !currentState);
-
-      if (!currentState) {
-        let currentClicks = parseInt(localStorage.getItem(clicksKey)) || 0;
-        currentClicks++;
-        localStorage.setItem(clicksKey, currentClicks);
-        localStorage.setItem(`lastPlayed_${id}`, new Date().toISOString());
-      }
 
       renderGrid();
     },
@@ -273,9 +129,7 @@
       let currentClicks = parseInt(localStorage.getItem(key)) || 0;
       currentClicks++;
       localStorage.setItem(key, currentClicks);
-      
-      const countEl = document.getElementById(`count-val-${id}`);
-      if (countEl) countEl.textContent = currentClicks;
+      localStorage.setItem(`lastPlayed_${id}`, new Date().toISOString());
     }
   };
 
@@ -290,8 +144,4 @@
     return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
   }
 
-  function normalizeTagClass(value) {
-    if (!value) return '';
-    return value.toString().toLowerCase().trim().replace(/\s+/g, '-').replace(/[^a-z0-9_-]/g, '');
-  }
 })();

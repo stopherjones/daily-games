@@ -2,218 +2,115 @@
   {
     "id": "cartegories",
     "name": "Cartegories",
-    "category": [
-      "cars"
-    ],
-    "duration": "Quick games",
-    "daily_essential": true,
     "description": "Match the cars to their Make, Model, Year and Country.",
-    "url": "https://cartegories.netlify.app/",
-    "mechanic": "zero-in guessing"
+    "url": "https://cartegories.netlify.app/"
   },
   {
     "id": "timeguessr",
     "name": "Timeguessr",
-    "category": [
-      "geography",
-      "history"
-    ],
-    "duration": "Medium",
-    "daily_essential": true,
     "description": "(From 8/9am) Guess the year and location of historical photographs.",
-    "url": "https://timeguessr.com/",
-    "mechanic": "map navigation"
+    "url": "https://timeguessr.com/"
   },
   {
     "id": "dailyorbs",
     "name": "Daily Orbs",
-    "category": [
-      "general knowledge"
-    ],
-    "duration": "Medium",
-    "daily_essential": true,
     "description": "(From 10am) Daily quizzes on a variety of themes and mechanics.",
-    "url": "https://dailyorbs.com/",
-    "mechanic": "quiz"
+    "url": "https://dailyorbs.com/"
   },
     {
     "id": "guess-dash",
     "name": "Guess Dash",
-    "category": [
-      "general knowledge"
-    ],
-    "duration": "Medium",
-    "daily_essential": true,
     "description": "Daily quizzes on a variety of themes and mechanics, including guess statistics on a pie chart or trend line.",
-    "url": "https://guessdash.com/u/7cdj59ffn3",
-    "mechanic": "quiz"
+    "url": "https://guessdash.com/u/7cdj59ffn3"
   },
   {
   "id": "niddle",
   "name": "Niddle Games",
-  "category": [
-    "deduction"
-  ],
-  "duration": "Deeper thinking",
-  "daily_essential": true,
   "description": "Daily city locator, wordle grid and logic puzzles.",
-  "url": "https://nibble.games/",
-  "mechanic": "puzzle solving"
+  "url": "https://nibble.games/"
   },
   {
   "id": "minute-cryptic",
   "name": "Minute Cryptic",
-  "category": [
-    "crossword"
-  ],
-  "duration": "Medium",
-  "daily_essential": true,
   "description": "Solve the daily cryptic crossword clue.",
-  "url": "https://www.minutecryptic.com/",
-  "mechanic": "quiz"
+  "url": "https://www.minutecryptic.com/"
   },
   {
     "id": "globehoppr",
     "name": "GlobeHoppr",
-    "category": [
-      "geography"
-    ],
-    "duration": "Medium",
-    "daily_essential": true,
     "description": "Find the fewest short hops between two cities.",
-    "url": "https://globehoppr.com/",
-    "mechanic": "map navigation"
+    "url": "https://globehoppr.com/"
   },
   {
     "id": "flagpie",
     "name": "Flagpie",
-    "category": [
-      "geography"
-    ],
-    "duration": "Quick games",
-    "daily_essential": false,
     "description": "Guess the country flag based on a pie chart of its colours. Also includes a daily 'draw the flag' challenge.",
-    "url": "https://flagpie.net/",
-    "mechanic": "quiz"
+    "url": "https://flagpie.net/"
   },
     {
     "id": "flag-builder",
     "name": "Flag Builder",
-    "category": [
-      "geography"
-    ],
-    "duration": "Deeper thinking",
-    "daily_essential": false,
     "description": "Recreate the flag of the day using basic shapes and colours.",
-    "url": "https://stopherjones.github.io/flag-builder/",
-    "mechanic": "quiz"
+    "url": "https://stopherjones.github.io/flag-builder/"
   },
   {
     "id": "timdle",
     "name": "Timdle",
-    "category": [
-      "history"
-    ],
-    "duration": "Quick games",
-    "daily_essential": true,
     "description": "Place historical events, songs, and maths equations on their respective timelines.",
-    "url": "https://www.timdle.com/",
-    "mechanic": "quiz"
+    "url": "https://www.timdle.com/"
   },
   {
     "id": "cluesbysam",
     "name": "Clues by Sam",
-    "category": [
-      "deduction"
-    ],
-    "duration": "Deeper thinking",
-    "daily_essential": false,
     "description": "Follow the logic clues to find the criminals and innocents.",
-    "url": "https://cluesbysam.com/",
-    "mechanic": "puzzle solving"
+    "url": "https://cluesbysam.com/"
   },
   {
     "id": "puzzgrid",
     "name": "PuzzGrid",
-    "category": [
-      "general knowledge"
-    ],
-    "duration": "Medium",
-    "daily_essential": true,
     "description": "Group sixteen items into four related conceptual connections against a tight timer.",
-    "url": "https://puzzgrid.com/",
-    "mechanic": "connections"
+    "url": "https://puzzgrid.com/"
   },
   {
     "id": "countdown",
     "name": "Countdown",
-    "category": [
-      "maths"
-    ],
-    "duration": "Quick games",
-    "daily_essential": false,
     "description": "Classic countdown letters, numbers and conundrum games.",
-    "url": "https://countdown.ftwinston.com/",
-    "mechanic": "puzzle solving"
+    "url": "https://countdown.ftwinston.com/"
   },
   {
     "id": "pokle",
     "name": "Pokle",
-    "category": [
-      "deduction"
-    ],
-    "duration": "Deeper thinking",
-    "daily_essential": false,
     "description": "Find the hidden poker cards.",
-    "url": "https://poklegame.com/",
-    "mechanic": "puzzle solving"
+    "url": "https://poklegame.com/"
   },
   {
     "id": "heardle",
     "name": "Heardle",
-    "category": [
-      "music"
-    ],
-    "duration": "Quick games",
-    "daily_essential": false,
     "description": "Guess the song from increasing audio snippets.",
-    "url": "https://www.heardle.info/daily",
-    "mechanic": "listen to a song"
+    "url": "https://www.heardle.info/daily"
   },
   {
     "id": "guardian-cryptic",
     "name": "Guardian Cryptic",
-    "category": [
-      "words"
-    ],
-    "duration": "Deeper thinking",
-    "daily_essential": false,
     "description": "Daily cryptic crosswords.",
-    "url": "https://www.theguardian.com/crosswords/series/cryptic",
-    "mechanic": "crossword"
+    "url": "https://www.theguardian.com/crosswords/series/cryptic"
   },
   {
     "id": "apprendre",
     "name": "Apprendre TV Monde",
-    "category": [
-      "french"
-    ],
-    "duration": "Deeper thinking",
-    "daily_essential": false,
     "description": "Learn French through TV clips.",
-    "url": "https://apprendre.tv5monde.com/fr",
-    "mechanic": "quiz"
+    "url": "https://apprendre.tv5monde.com/fr"
   },
   {
     "id": "lexisrex",
     "name": "Lexis Rex",
-    "category": [
-      "french"
-    ],
-    "duration": "Deeper thinking",
-    "daily_essential": false,
     "description": "Various classic games to help improve your French.",
-    "url": "https://www.lexisrex.com/French",
-    "mechanic": "quiz"
+    "url": "https://www.lexisrex.com/French"
+  },
+  {
+    "id": "lineup",
+    "name": "Lineup",
+    "description": "Recreate a character from a daily lineup",
+    "url": "https://stopherjones.github.io/lineup/"
   }
 ]

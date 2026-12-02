@@ -14,53 +14,9 @@
 <body>
 
     <header class="main-header">
-        <div class="header-top">
-            <div class="header-title">
-                <h1>Daily Games Hub</h1>
-            </div>
-            <button id="reset-done-btn" class="btn-reset">Reset Done</button>
+        <div class="header-title">
+            <h1>Daily Games Hub</h1>
         </div>
-
-        <section class="controls-toolbar" aria-label="Game filters">
-            <details class="filter-collapse" open>
-                <summary>
-                    <span>Search & filters</span>
-                    <span class="summary-icon">▾</span>
-                </summary>
-                <div class="filter-panel">
-                    <div class="control-group filter-box">
-                        <select id="sort-filter">
-                            <option value="json-order" selected>Default / JSON order</option>
-                            <option value="plays-desc">Play count high to low</option>
-                            <option value="plays-asc">Play count low to high</option>
-                            <option value="name-asc">Name A-Z</option>
-                            <option value="name-desc">Name Z-A</option>
-                            <option value="lastplayed-asc">Last played oldest to newest</option>
-                            <option value="lastplayed-desc">Last played newest to oldest</option>
-                        </select>
-                    </div>
-                    <div class="control-group search-box">
-                        <input type="text" id="game-search" placeholder="Search games by name or description...">
-                    </div>
-                    <div class="control-group filter-box">
-                        <select id="category-filter">
-                            <option value="all">All Categories</option>
-                        </select>
-                    </div>
-                    <div class="control-group filter-box">
-                        <select id="mechanic-filter">
-                            <option value="all">All Mechanics</option>
-                        </select>
-                    </div>
-                    <div class="control-group filter-box">
-                        <select id="duration-filter">
-                            <option value="all">All Durations</option>
-                        </select>
-                    </div>
-                </div>
-            </details>
-
-        </section>
     </header>
 
     <main class="container">
@@ -71,9 +27,6 @@
                 <p>Loading your puzzle deck...</p>
             </div>
         </section>
-
-        <hr class="section-divider">
-
     </main>
 
     <script src="app.js"></script>
